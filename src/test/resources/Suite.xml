@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="Sample Test Suite" parallel="tests">
+
+    <!-- Define a test within the suite -->
+    <test name="Sample Test">
+
+        <classes>
+            <!-- Specify your test class here -->
+
+            <class name="tests.LoginPageTest">
+
+            </class>
+        </classes>
+    </test>
+
+</suite>
