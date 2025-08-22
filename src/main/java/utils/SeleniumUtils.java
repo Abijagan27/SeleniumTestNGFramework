@@ -14,7 +14,7 @@ import org.apache.commons.io.FileUtils;
 
 public class SeleniumUtils {
 
-    private WebDriver driver;
+    private static WebDriver driver;
     private WebDriverWait wait;
 
     public SeleniumUtils(WebDriver driver, int timeoutSeconds) {
@@ -96,9 +96,9 @@ public class SeleniumUtils {
     }
 
     // ✅ Take screenshot
-    public String takeScreenshot(String folderPath) {
+    public static String takeScreenshot(String folderPath) {
         File src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
-        String filename = folderPath + "/screenshot_" + UUID.randomUUID() + ".png";
+        String filename = folderPath + "/screenshot_" + UUID.randomUUID() + ".jpg";
         try {
             FileUtils.copyFile(src, new File(filename));
         } catch (IOException e) {

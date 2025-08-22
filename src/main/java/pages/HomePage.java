@@ -13,11 +13,11 @@ public class HomePage  {
     private SeleniumUtils utils;
     private PropertyReader config;
 
-    @FindBy(xpath = "")
-    private WebElement txt;
+    @FindBy(xpath = "//div[text()=\"Swag Labs\"]")
+    private WebElement swagLabshomepagetitle;
 
-    @FindBy(xpath = "")
-    private WebElement xtx2;
+    @FindBy(xpath = "//span[text()=\"Products\"]")
+    private WebElement productTitle;
 
     @FindBy(xpath = "")
     private WebElement txh;
@@ -36,10 +36,14 @@ public class HomePage  {
         this.config.loadProperties("src/test/resources/TestData/LoginData.properties");
     }
 
-    public void checkProductDetails() {
-
+    public Boolean homePageTitleValidation() {
+        Boolean value=swagLabshomepagetitle.isDisplayed();
+        return value;
     }
-
+    public Boolean productTitleValidation() {
+        Boolean value=productTitle.isDisplayed();
+        return value;
+    }
     public void addToCart() {
 
     }

@@ -1,18 +1,20 @@
 package pages;
 
 import config.PropertyReader;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import utils.SeleniumUtils;
 
-public class LoginPage  {
+public class LoginPage   {
 
     private WebDriver driver;
     private SeleniumUtils utils;
     private PropertyReader config;
-
+    private static final Logger log = LogManager.getLogger(LoginPage.class);
     @FindBy(xpath = "//*[@id=\"user-name\"]")
     private WebElement usernameField;
 
@@ -39,13 +41,29 @@ public class LoginPage  {
 
     public void loginIntoApp() {
         utils.type(usernameField, config.get("username"));
+        log.info("username entered "+config.get("username"));
         utils.type(passwordField, config.get("password"));
+        log.info("username entered "+config.get("password"));
         utils.click(loginButton);
+        log.info("login button clicked");
+    }
+    public WebElement getUsernameField()
+    {
+        return usernameField;
+    }
+    public WebElement getPasswordField()
+    {
+        return passwordField;
+    }
+    public WebElement getLoginButton(){
+
+        return loginButton;
     }
 
     public String loginPageTitleValidation() {
         String text = utils.getText(loginpageTitle);
         System.out.println("Login Page Title: " + text);
+        log.info("title retreived");
         return text;
     }
 }
